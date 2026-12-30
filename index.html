@@ -239,6 +239,22 @@ act.pick=i=>{const p=picks[i];act.close();begin(S.cfg.focus,p.label,p.task)};
 const today6=views.Today;views.Today=()=>btn('tab','Focus','This week’s focus time')+today6();
 const render7=render;render=()=>{S.focus.forEach(f=>f.id||=uid());render7();$('#nav [data-id="Focus"]')?.remove()};render();
 </script><script>
+if(!S.v5){S.tasks.forEach(t=>t.done&&(t.gone=true));S.v5=1}
+const party=text=>{const w=document.createElement('div');w.className='party';w.style.cssText='position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden;display:grid;place-items:center';document.body.append(w);
+const b=document.createElement('div');b.style.cssText='text-align:center;background:var(--card);border:2px solid var(--ac2);border-radius:24px;padding:20px 30px;box-shadow:0 0 40px var(--ac2)';b.innerHTML=`<div style="font-size:56px">🎉</div><b class="n" style="font-size:22px">${text}</b>`;w.append(b);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){b.animate([{transform:'scale(0) rotate(-12deg)'},{transform:'scale(1.15) rotate(3deg)'},{transform:'scale(1)'}],{duration:550,easing:'ease-out'});
+for(let i=0;i<70;i++){const c=document.createElement('i'),a=Math.random()*6.28,r=90+Math.random()*190,x=Math.cos(a)*r,y=Math.sin(a)*r;c.style.cssText=`position:absolute;left:50%;top:50%;width:8px;height:13px;background:${COL[i%5]}`;w.append(c);c.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${x*3}deg)`,opacity:1,offset:.6},{transform:`translate(${x}px,${y+220}px) rotate(${x*6}deg)`,opacity:0}],{duration:1400,easing:'cubic-bezier(.15,.7,.4,1)',fill:'forwards'})}}
+setTimeout(()=>w.remove(),1500)};
+const bin=document.createElement('div');bin.style.cssText='position:fixed;left:14px;right:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:7;display:grid;gap:6px';document.body.append(bin);
+const offer=(done,copies)=>{const e=document.createElement('div');e.className='c r';e.style.cssText='margin:0;flex-wrap:wrap;border-color:var(--ac)';e.innerHTML=`<span class="g">Deleted: ${esc(done.map(t=>t.t).join(', '))}</span><button class="p">Undo</button><div class="bar" style="width:100%"><i></i></div>`;bin.append(e);
+e.querySelector('i').animate([{width:'100%'},{width:'0%'}],{duration:10000,fill:'forwards'});const timer=setTimeout(()=>e.remove(),10000);
+e.querySelector('button').onclick=()=>{clearTimeout(timer);e.remove();done.forEach(t=>{t.done=false;delete t.gone;delete t.spawned;delete t.at});S.tasks=S.tasks.filter(t=>!copies.some(c=>c.id==t.id));save();render()}};
+['Tasks','Projects'].forEach(k=>{const v=views[k];views[k]=()=>{const all=S.tasks;S.tasks=all.filter(t=>!t.gone);try{return v()}finally{S.tasks=all}}});
+let last=hd(today()),lastDay=today();
+const render8=render;render=()=>{const ids=new Set(S.tasks.map(t=>t.id));render8();const fresh=S.tasks.filter(t=>t.done&&!t.gone),n=hd(today());
+if(n>last&&lastDay==today())party('Habit done!');last=n;lastDay=today();
+if(fresh.length){const copies=S.tasks.filter(t=>!ids.has(t.id));fresh.forEach(t=>t.gone=true);save();party('Task complete!');offer(fresh,copies);render8()}};render();
+</script><script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 act.download=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='life-rpg-backup-'+today()+'.json';a.click()};
 const more5=views.More;views.More=()=>more5()+btn('download','','Download backup file','p');
