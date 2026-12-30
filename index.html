@@ -223,6 +223,10 @@ return`<h2>Monthly Boss: ${boss}</h2><div class="c"><div class="bar"><i style="w
 <h2>Your data</h2>${btn('copy','','Copy backup')} ${btn('backup','','Show backup text')} ${btn('prev','','Restore earlier copy')}<label>Import a backup file<input type="file" id="imp" accept=".json,.txt"></label>`+more0()};
 const render4=render;render=()=>{need4();render4()};render();setInterval(draw,500);draw();
 </script><script>
+KINDS.readnotes=['Reading log',[['t','Book title'],['idea','Idea I grasped','','area'],['page','Page or chapter'],['use','How I can use it','','area'],['on','Date','','date']],r=>(r.page?r.page+': ':'')+(r.idea||'')];
+KINDS.tubenotes=['YouTube ideas I learned',[['t','Video title'],['channel','Channel'],['link','Video link'],['idea','Idea I grasped','','area'],['use','How I can use it','','area'],['on','Date','','date']],r=>(r.channel?r.channel+': ':'')+(r.idea||'')];
+const render6=render;render=()=>{S.readnotes||=[];S.tubenotes||=[];render6()};render();
+</script><script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 act.download=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='life-rpg-backup-'+today()+'.json';a.click()};
 const more5=views.More;views.More=()=>more5()+btn('download','','Download backup file','p');
